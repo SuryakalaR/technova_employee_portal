@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TechNova HRMS — Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0f172a;--navy2:#1e293b;--teal:#0e7490;--teal-light:#0891b2;
+  --sky:#38bdf8;--white:#ffffff;--text:#1e293b;--text2:#64748b;
+  --border:#e2e8f0;--red:#dc2626;--green:#16a34a;
+}
+body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0f172a;}
+
+/* ── BACKGROUND ── */
+.bg{position:fixed;inset:0;z-index:0;}
+.bg-gradient{position:absolute;inset:0;background:linear-gradient(135deg,#0f172a 0%,#1a3352 40%,#0c4a6e 70%,#083344 100%);}
+/* Animated orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.18;animation:float 8s ease-in-out infinite;}
+.orb1{width:500px;height:500px;background:#0ea5e9;top:-100px;left:-100px;animation-delay:0s;}
+.orb2{width:400px;height:400px;background:#0891b2;bottom:-80px;right:-80px;animation-delay:3s;}
+.orb3{width:300px;height:300px;background:#38bdf8;top:50%;left:60%;animation-delay:1.5s;}
+@keyframes float{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.05);}}
+
+/* Grid lines */
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,0.04) 1px,transparent 1px);background-size:60px 60px;}
+
+/* ── LOGO WATERMARK ── */
+.watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0;}
+.watermark img{width:380px;height:380px;object-fit:contain;opacity:0.04;filter:grayscale(1) brightness(2);}
+
+/* ── LOGIN CARD ── */
+.login-wrap{position:relative;z-index:10;width:100%;max-width:420px;padding:20px;}
+
+.login-card{background:rgba(255,255,255,0.97);border-radius:20px;padding:36px 36px 32px;box-shadow:0 24px 80px rgba(0,0,0,0.4),0 0 0 1px rgba(255,255,255,0.1);}
+
+/* Logo section */
+.login-brand{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:28px;}
+.login-logo-wrap{width:72px;height:72px;background:rgba(14,116,144,0.08);border-radius:16px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(14,116,144,0.15);}
+.login-logo-wrap img{width:56px;height:56px;object-fit:contain;}
+.brand-name{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;background:linear-gradient(135deg,#0f172a,#0e7490);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.5px;}
+.brand-sub{font-size:12px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;font-weight:500;}
+
+.login-heading{font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;color:var(--text);text-align:center;margin-bottom:22px;}
+
+/* Form */
+.form-group{margin-bottom:14px;}
+.form-label{display:block;font-size:11px;font-weight:700;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.6px;}
+.input-wrap{position:relative;}
+.form-input{width:100%;padding:11px 14px 11px 38px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;font-family:'Inter',sans-serif;color:var(--text);outline:none;background:#f8fafc;transition:all 0.15s;}
+.form-input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(14,116,144,0.1);}
+.input-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text2);}
+.toggle-pw{position:absolute;right:11px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text2);padding:2px;line-height:1;}
+
+.forgot{text-align:right;margin-top:4px;}
+.forgot a{font-size:12px;color:var(--teal);text-decoration:none;font-weight:500;}
+.forgot a:hover{text-decoration:underline;}
+
+.error-msg{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:9px 12px;font-size:12px;color:var(--red);font-weight:500;margin-bottom:12px;display:none;}
+.error-msg.show{display:block;}
+
+.login-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white;border:none;border-radius:10px;font-size:14px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;transition:all 0.2s;letter-spacing:0.5px;margin-top:4px;position:relative;overflow:hidden;}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(14,116,144,0.35);}
+.login-btn:active{transform:translateY(0);}
+.login-btn .btn-text{position:relative;z-index:1;}
+.login-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--teal-light),#06b6d4);opacity:0;transition:opacity 0.2s;}
+.login-btn:hover::after{opacity:1;}
+
+.login-footer{text-align:center;margin-top:20px;font-size:11px;color:var(--text2);}
+.login-footer a{color:var(--teal);text-decoration:none;font-weight:600;}
+
+/* Demo hint */
+.demo-hint{margin-top:20px;padding:12px 14px;background:rgba(14,116,144,0.06);border:1px solid rgba(14,116,144,0.15);border-radius:9px;}
+.demo-hint-title{font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+.demo-hint-row{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--text2);}
+.demo-chip{background:rgba(14,116,144,0.1);color:var(--teal);padding:2px 7px;border-radius:4px;font-family:monospace;font-size:11px;cursor:pointer;border:none;}
+.demo-chip:hover{background:rgba(14,116,144,0.2);}
+
+/* Loading overlay */
+.loading-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.7);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.loading-overlay.show{opacity:1;pointer-events:all;}
+.spinner{width:40px;height:40px;border:3px solid rgba(56,189,248,0.2);border-top-color:#38bdf8;border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* Particles */
+.particles{position:absolute;inset:0;overflow:hidden;}
+.particle{position:absolute;width:2px;height:2px;background:rgba(56,189,248,0.5);border-radius:50%;animation:rise linear infinite;}
+@keyframes rise{from{transform:translateY(100vh);opacity:0;}10%{opacity:1;}90%{opacity:0.5;}to{transform:translateY(-10vh);opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg">
+  <div class="bg-gradient"></div>
+  <div class="grid-lines"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="watermark"><img id="wm-logo" src="" alt=""/></div>
+  <div class="particles" id="particles"></div>
+</div>
+
+<!-- Login Card -->
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-logo-wrap"><img id="login-logo" src="" alt="TechNova"/></div>
+      <div>
+        <div class="brand-name">TechNova Solutions</div>
+        <div class="brand-sub">HR Management System</div>
+      </div>
+    </div>
+
+    <div class="login-heading">Welcome back! Sign in to continue</div>
+
+    <div class="error-msg" id="errorMsg">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:inline;vertical-align:middle;margin-right:6px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="errorText">Invalid credentials</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email ID</label>
+      <div class="input-wrap">
+        <svg class="input-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <input class="form-input" type="email" id="emailInput" placeholder="yourname@technova.com" autocomplete="email"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <div class="input-wrap">
+        <svg class="input-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input class="form-input" type="password" id="pwInput" placeholder="••••••••" autocomplete="current-password"/>
+        <button class="toggle-pw" onclick="togglePw()" type="button" id="pwToggle">
+          <svg id="eyeIcon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="forgot"><a href="#">Forgot Password?</a></div>
+    </div>
+
+    <button class="login-btn" onclick="doLogin()">
+      <span class="btn-text">SIGN IN TO PORTAL</span>
+    </button>
+
+    <div class="demo-hint">
+      <div class="demo-hint-title">Demo Credentials</div>
+      <div class="demo-hint-row">
+        <span>Email:</span>
+        <button class="demo-chip" onclick="fillDemo('employee1@technova.com','technova123')">employee1@technova.com</button>
+      </div>
+      <div class="demo-hint-row" style="margin-top:4px">
+        <span>Pass:</span>
+        <button class="demo-chip" onclick="fillDemo('employee1@technova.com','technova123')">technova123</button>
+      </div>
+    </div>
+
+    <div class="login-footer">
+      &copy; 2026 TechNova Solutions. All rights reserved.
+    </div>
+  </div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+</div>
+
+<script>
+// ── LOGO ──
+const LOGO_SRC = 'logo.png';
+document.getElementById('login-logo').src = LOGO_SRC;
+document.getElementById('wm-logo').src = LOGO_SRC;
+
+// ── PARTICLES ──
+const particlesEl = document.getElementById('particles');
+for(let i=0;i<20;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(6+Math.random()*10)+'s';
+  p.style.animationDelay=(Math.random()*10)+'s';
+  p.style.width=p.style.height=(1+Math.random()*3)+'px';
+  particlesEl.appendChild(p);
+}
+
+// ── EMPLOYEES DATASET ──
+const EMPLOYEES = [
+  {email:'employee1@technova.com',password:'technova123',name:'Suryakala',role:'Software Engineer',dept:'Engineering',empId:'TNS001'},
+  {email:'employee2@technova.com',password:'technova123',name:'Priya',role:'UI/UX Designer',dept:'Design',empId:'TNS002'},
+  {email:'employee3@technova.com',password:'technova123',name:'Kala',role:'Backend Developer',dept:'Engineering',empId:'TNS003'},
+  {email:'employee4@technova.com',password:'technova123',name:'Niki',role:'HR Executive',dept:'Human Resources',empId:'TNS004'},
+  {email:'employee5@technova.com',password:'technova123',name:'Nisha',role:'Project Manager',dept:'Operations',empId:'TNS005'},
+  {email:'employee6@technova.com',password:'technova123',name:'Meena',role:'QA Engineer',dept:'Quality',empId:'TNS006'},
+  {email:'employee7@technova.com',password:'technova123',name:'Arjun',role:'DevOps Engineer',dept:'Infrastructure',empId:'TNS007'},
+  {email:'employee8@technova.com',password:'technova123',name:'Divya',role:'Data Analyst',dept:'Analytics',empId:'TNS008'},
+  {email:'employee9@technova.com',password:'technova123',name:'Vikram',role:'Frontend Developer',dept:'Engineering',empId:'TNS009'},
+  {email:'employee10@technova.com',password:'technova123',name:'Kanaga',role:'Business Analyst',dept:'Strategy',empId:'TNS010'},
+  {email:'employee11@technova.com',password:'technova123',name:'Karthik',role:'System Architect',dept:'Engineering',empId:'TNS011'},
+  {email:'employee12@technova.com',password:'technova123',name:'Lakshmi',role:'Content Writer',dept:'Marketing',empId:'TNS012'},
+  {email:'employee13@technova.com',password:'technova123',name:'Sanjay',role:'Sales Executive',dept:'Sales',empId:'TNS013'},
+  {email:'employee14@technova.com',password:'technova123',name:'Pooja',role:'Finance Analyst',dept:'Finance',empId:'TNS014'},
+  {email:'employee15@technova.com',password:'technova123',name:'Hari',role:'Mobile Developer',dept:'Engineering',empId:'TNS015'},
+  {email:'employee16@technova.com',password:'technova123',name:'Balu',role:'Cloud Engineer',dept:'Infrastructure',empId:'TNS016'},
+  {email:'employee17@technova.com',password:'technova123',name:'Dinesh',role:'Cybersecurity Analyst',dept:'Security',empId:'TNS017'},
+  {email:'employee18@technova.com',password:'technova123',name:'Ramesh',role:'Graphic Designer',dept:'Design',empId:'TNS018'},
+  {email:'employee19@technova.com',password:'technova123',name:'Rajesh',role:'Operations Manager',dept:'Operations',empId:'TNS019'},
+  {email:'employee20@technova.com',password:'technova123',name:'Kumar',role:'Legal Counsel',dept:'Legal',empId:'TNS020'},
+];
+
+function fillDemo(email,pass){
+  document.getElementById('emailInput').value=email;
+  document.getElementById('pwInput').value=pass;
+}
+
+function togglePw(){
+  const inp=document.getElementById('pwInput');
+  inp.type=inp.type==='password'?'text':'password';
+}
+
+function doLogin(){
+  const email=document.getElementById('emailInput').value.trim();
+  const pw=document.getElementById('pwInput').value;
+  const errEl=document.getElementById('errorMsg');
+  errEl.classList.remove('show');
+
+  if(!email||!pw){
+    document.getElementById('errorText').textContent='Please enter your email and password.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  const user=EMPLOYEES.find(e=>e.email===email&&e.password===pw);
+  if(!user){
+    document.getElementById('errorText').textContent='Invalid email or password. Please try again.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  // Save user
+  sessionStorage.setItem('tn_user',JSON.stringify(user));
+
+  // Show loading
+  document.getElementById('loadingOverlay').classList.add('show');
+  setTimeout(()=>{ window.location.href='dashboard.html'; },1200);
+}
+
+// Enter key
+document.addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TechNova HRMS — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div class="app-layout">
+<!-- ══════════════════ SIDEBAR ══════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <img id="sidebarLogo" src="../logo.png" alt="TechNova"/>
+    <div class="sidebar-logo-text">
+      <span>TechNova</span>
+      <span>Solutions HRMS</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-item active" onclick="showPage('timesheet',this)">
+      <div class="nav-icon">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <span class="nav-label">Timesheet</span>
+    </button>
+
+    <button class="nav-item" onclick="showPage('attendance',this)">
+      <div class="nav-icon">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <span class="nav-label">Attendance</span>
+    </button>
+
+    <button class="nav-item" onclick="showPage('documents',this)">
+      <div class="nav-icon">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <span class="nav-label">Company Docs</span>
+    </button>
+
+    <button class="nav-item" onclick="showPage('announcement',this)">
+      <div class="nav-icon">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/></svg>
+      </div>
+      <span class="nav-label">Announcement</span>
+    </button>
+
+    <button class="nav-item" onclick="showPage('leave',this)">
+      <div class="nav-icon">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      </div>
+      <span class="nav-label">Leave</span>
+    </button>
+
+    <button class="nav-item" onclick="showPage('calendar',this)">
+      <div class="nav-icon">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><rect x="8" y="14" width="3" height="3" rx="0.5"/></svg>
+      </div>
+      <span class="nav-label">Calendar</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button class="nav-item" onclick="logout()">
+      <div class="nav-icon">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </div>
+      <span class="nav-label">Logout</span>
+    </button>
+    <div class="sidebar-powered">Powered by TechNova Solutions</div>
+  </div>
+</aside>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<div class="main-wrap">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="header-title" id="pageTitle">Timesheet</div>
+      <div class="header-breadcrumb" id="pageBread">March 2026</div>
+    </div>
+    <div class="header-right">
+      <div style="text-align:right">
+        <div class="clock-time" id="liveTime"></div>
+        <div style="font-size:10px;color:var(--text3)" id="liveDate"></div>
+      </div>
+      <button class="clock-btn" id="clockBtn" onclick="openClockModal()">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="clockBtnText">CLOCK IN</span>
+      </button>
+      <div class="user-info" onclick="openProfileModal()">
+        <div class="user-avatar" id="userAvatar">AS</div>
+        <div class="user-details">
+          <div class="user-name" id="userName">Arunprasath S.</div>
+          <div class="user-role" id="userRole">Employee</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ════════════════ TIMESHEET PAGE ════════════════ -->
+    <div class="page active" id="page-timesheet">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Timesheet</div>
+          <div class="page-subtitle">Track your daily work hours</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="tsNav(-1)">&#8592;</button>
+            <div class="cal-month" id="tsMonthLabel">March 2026</div>
+            <button class="cal-nav-btn" onclick="tsNav(1)">&#8594;</button>
+          </div>
+          <button class="btn btn-primary" onclick="downloadExcel()">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Excel
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body" style="padding:14px">
+          <table class="ts-table" id="tsCalTable">
+            <thead>
+              <tr>
+                <th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th>
+                <th class="weekend">Sa</th><th class="weekend">Su</th>
+                <th style="width:60px;color:var(--teal);font-size:10px">Weekly</th>
+              </tr>
+            </thead>
+            <tbody id="tsCalBody"></tbody>
+          </table>
+          <div class="ts-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--green-bg);border:1px solid var(--green)"></div>Approved Leave</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--purple-bg);border:1px solid var(--purple)"></div>Leave (Pending)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--blue-bg);border:1px solid var(--blue)"></div>Filled Hours</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--red-bg);border:1px solid var(--red)"></div>Holiday</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#fff7ed;border:1px dashed #fed7aa"></div>Not Filled</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#fef9ec;border:1px solid #fbbf24"></div>Weekend</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════ ATTENDANCE PAGE ════════════════ -->
+    <div class="page" id="page-attendance">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Attendance</div>
+          <div class="page-subtitle">View your clock-in / clock-out records</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" onclick="downloadAttExcel()">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Excel
+          </button>
+          <button class="btn" onclick="downloadAttCSV()">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" onclick="switchAttTab('daily',this)">Daily Log</div>
+        <div class="tab" onclick="switchAttTab('monthly',this)">Monthly Log</div>
+      </div>
+
+      <!-- Daily Log -->
+      <div id="attDaily">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Daily Attendance Log</div>
+            <div class="date-filter">
+              <input type="date" id="attDailyDate" onchange="renderDailyLog()"/>
+              <button class="btn btn-sm btn-primary" onclick="renderDailyLog()">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Search
+              </button>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>Sl No</th><th>Time</th><th>Type</th><th>IP Address</th><th>Location</th></tr></thead>
+              <tbody id="attDailyBody"><tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text3)">Select a date to view records</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Log -->
+      <div id="attMonthly" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Monthly Attendance Log</div>
+            <div class="date-filter">
+              <span style="font-size:12px;color:var(--text2)">From:</span>
+              <input type="date" id="attFrom"/>
+              <span style="font-size:12px;color:var(--text2)">To:</span>
+              <input type="date" id="attTo"/>
+              <button class="btn btn-sm btn-primary" onclick="renderMonthlyLog()">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Apply
+              </button>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0;overflow-x:auto">
+            <table class="data-table" style="min-width:700px">
+              <thead><tr><th>Date</th><th>Status</th><th>First Clock In</th><th>Last Clock Out</th><th>Clock In IP</th><th>Clock Out IP</th><th>Location</th><th>Total Hrs</th></tr></thead>
+              <tbody id="attMonthlyBody"></tbody>
+            </table>
+          </div>
+          <div class="card-body" style="padding:12px 16px;border-top:1px solid var(--border)">
+            <div class="pagination" id="attPagination"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════ COMPANY DOCS PAGE ════════════════ -->
+    <div class="page" id="page-documents">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Company Documents</div>
+          <div class="page-subtitle">Official policies and resources</div>
+        </div>
+      </div>
+      <div class="doc-list" id="docList"></div>
+    </div>
+
+    <!-- ════════════════ ANNOUNCEMENT PAGE ════════════════ -->
+    <div class="page" id="page-announcement">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Announcements</div>
+          <div class="page-subtitle">Stay updated with company news</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" onclick="filterAnn('all',this)" style="font-size:12px;padding:6px 12px">All</button>
+          <button class="btn" onclick="filterAnn('urgent',this)" style="font-size:12px;padding:6px 12px">Urgent</button>
+          <button class="btn" onclick="filterAnn('info',this)" style="font-size:12px;padding:6px 12px">Info</button>
+        </div>
+      </div>
+      <div class="ann-list" id="annList"></div>
+    </div>
+
+    <!-- ════════════════ LEAVE PAGE ════════════════ -->
+    <div class="page" id="page-leave">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Leave</div>
+          <div class="page-subtitle">Manage your time off requests</div>
+        </div>
+        <button class="btn btn-primary" onclick="openLeaveModal()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          + Apply Leave
+        </button>
+      </div>
+
+      <!-- Balance Cards -->
+      <div class="leave-balance">
+        <div class="leave-bal-card" style="background:var(--blue-bg)">
+          <div class="days" style="color:var(--blue)">8</div>
+          <div class="type" style="color:var(--blue)">Casual Leave</div>
+          <div class="used" style="color:var(--blue)">2 used · 10 total</div>
+        </div>
+        <div class="leave-bal-card" style="background:var(--red-bg)">
+          <div class="days" style="color:var(--red)">6</div>
+          <div class="type" style="color:var(--red)">Sick Leave</div>
+          <div class="used" style="color:var(--red)">0 used · 6 total</div>
+        </div>
+        <div class="leave-bal-card" style="background:var(--green-bg)">
+          <div class="days" style="color:var(--green)">4</div>
+          <div class="type" style="color:var(--green)">Other Leave</div>
+          <div class="used" style="color:var(--green)">0 used · 4 total</div>
+        </div>
+        <div class="leave-bal-card" style="background:var(--yellow-bg)">
+          <div class="days" style="color:var(--yellow)">18</div>
+          <div class="type" style="color:var(--yellow)">Total Balance</div>
+          <div class="used" style="color:var(--yellow)">2 used · 20 total</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Leave Requests</div>
+          <div class="search-box" style="width:200px">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input placeholder="Search leaves..." oninput="filterLeaves(this.value)"/>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0;overflow-x:auto">
+          <table class="data-table" style="min-width:600px">
+            <thead><tr><th>Name</th><th>Email</th><th>From Date</th><th>To Date</th><th>Leave Type</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="leaveTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════ CALENDAR PAGE ════════════════ -->
+    <div class="page" id="page-calendar">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Calendar</div>
+          <div class="page-subtitle">Company events and holidays</div>
+        </div>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="calNav(-1)">&#8592;</button>
+          <div class="cal-month" id="calMonthLabel">March 2026</div>
+          <button class="cal-nav-btn" onclick="calNav(1)">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="cal-grid">
+            <div class="cal-hdr">Mon</div><div class="cal-hdr">Tue</div>
+            <div class="cal-hdr">Wed</div><div class="cal-hdr">Thu</div>
+            <div class="cal-hdr">Fri</div>
+            <div class="cal-hdr weekend">Sat</div><div class="cal-hdr weekend">Sun</div>
+          </div>
+          <div class="cal-grid" id="calGrid" style="margin-top:6px;gap:6px"></div>
+
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+            <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px">Upcoming Events</div>
+            <div id="eventsUpcoming"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main-wrap -->
+</div><!-- /app-layout -->
+
+<!-- ══════════════════ MODALS ══════════════════ -->
+
+<!-- Clock In/Out Modal -->
+<div class="modal-overlay" id="clockModal">
+  <div class="modal" style="max-width:340px">
+    <div class="modal-header">
+      <div class="modal-title">Attendance Clock</div>
+      <button class="modal-close" onclick="closeModal('clockModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="clock-card">
+        <div class="clock-display" id="modalClock"></div>
+        <div class="clock-date-str" id="modalDate"></div>
+        <div style="margin-top:14px">
+          <span class="clock-status" id="clockStatus" style="background:var(--blue-bg);color:var(--blue)">● Not Clocked In</span>
+        </div>
+        <div id="clockInTime" style="display:none;margin-top:8px;font-size:12px;color:var(--text2)">Clocked in at: <strong id="clockInTimeVal"></strong></div>
+        <div style="margin-top:8px;font-size:11px;color:var(--text3)">Note: Clock in before 10:30 AM · Clock out after 4:00 PM</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('clockModal')">Cancel</button>
+      <button class="btn btn-primary" id="clockActionBtn" onclick="doClock()">Clock In</button>
+    </div>
+  </div>
+</div>
+
+<!-- Timesheet Day Modal -->
+<div class="modal-overlay" id="dayModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="dayModalTitle">03 Mar 2026</div>
+      <button class="modal-close" onclick="closeModal('dayModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Task Details</label>
+        <textarea class="form-control" id="taskDetails" placeholder="Describe your work for this day..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Working Hours</label>
+        <input type="number" class="form-control" id="workHours" min="0" max="24" value="0" placeholder="0"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Leave Type (if applicable)</label>
+        <select class="form-control" id="leaveTypeDay">
+          <option value="">— None —</option>
+          <option>Sick Leave</option>
+          <option>Casual Leave</option>
+          <option>Other Leave</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Copy this entry to</label>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+            <input type="radio" name="copyTo" value="none" checked style="accent-color:var(--teal)"/> Don't copy
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+            <input type="radio" name="copyTo" value="week" style="accent-color:var(--teal)"/> Current week (Mon–Fri)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+            <input type="radio" name="copyTo" value="month" style="accent-color:var(--teal)"/> Current month (till today)
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('dayModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDayEntry()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Leave Apply Modal -->
+<div class="modal-overlay" id="leaveModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Employee Leave Form</div>
+      <button class="modal-close" onclick="closeModal('leaveModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input class="form-control" id="leaveName" readonly/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">User Email</label>
+          <input class="form-control" id="leaveEmail" readonly/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">From Date <span style="color:var(--red)">*</span></label>
+          <input type="date" class="form-control" id="leaveFrom"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">To Date <span style="color:var(--red)">*</span></label>
+          <input type="date" class="form-control" id="leaveTo"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Day Type <span style="color:var(--red)">*</span></label>
+          <select class="form-control" id="leaveDayType">
+            <option value="">Select day type</option>
+            <option>Full Day</option>
+            <option>Half Day</option>
+            <option>Off Day</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Leave Type <span style="color:var(--red)">*</span></label>
+          <select class="form-control" id="leaveType">
+            <option value="">Select leave type</option>
+            <option>Sick Leave</option>
+            <option>Casual Leave</option>
+            <option>Other Leave</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Reason</label>
+        <textarea class="form-control" id="leaveReason" placeholder="Briefly describe the reason for leave..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('leaveModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitLeave()">Submit Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal" style="max-width:340px">
+    <div class="modal-header">
+      <div class="modal-title">My Profile</div>
+      <button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--sky));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:white;margin:0 auto 10px" id="profileAvatar">AS</div>
+        <div style="font-family:'Poppins',sans-serif;font-size:16px;font-weight:600" id="profileName">Arunprasath Selvakumar</div>
+        <div style="font-size:12px;color:var(--text2)" id="profileRole">Software Engineer</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Employee ID</span><span id="profileEmpId" style="font-weight:600">TNS001</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Department</span><span id="profileDept" style="font-weight:600">Engineering</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0"><span style="color:var(--text2)">Email</span><span id="profileEmail" style="font-weight:600;font-size:11px">employee1@technova.com</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" style="width:100%" onclick="logout()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ═══════════════════════════════════════
+//  USER SESSION
+// ═══════════════════════════════════════
+const userData = JSON.parse(sessionStorage.getItem('tn_user') || '{}');
+if(!userData.email){ window.location.href='login.html'; }
+
+// Set user info
+const initials = (userData.name||'').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+document.getElementById('userAvatar').textContent = initials;
+document.getElementById('userName').textContent = (userData.name||'').split(' ').slice(0,2).join(' ');
+document.getElementById('userRole').textContent = userData.role||'Employee';
+document.getElementById('profileAvatar').textContent = initials;
+document.getElementById('profileName').textContent = userData.name||'';
+document.getElementById('profileRole').textContent = userData.role||'';
+document.getElementById('profileDept').textContent = userData.dept||'';
+document.getElementById('profileEmail').textContent = userData.email||'';
+document.getElementById('profileEmpId').textContent = userData.empId||'';
+document.getElementById('leaveName').value = userData.name||'';
+document.getElementById('leaveEmail').value = userData.email||'';
+
+// Logo
+document.getElementById('sidebarLogo').src = 'logo.png';
+
+// ═══════════════════════════════════════
+//  LIVE CLOCK
+// ═══════════════════════════════════════
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const SHORT_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function updateClock(){
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  const timeStr = `${h}:${m}:${s}`;
+  document.getElementById('liveTime').textContent = timeStr;
+  document.getElementById('liveDate').textContent = `${DAYS[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}`;
+  document.getElementById('modalClock').textContent = timeStr;
+  document.getElementById('modalDate').textContent = `${DAYS[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ═══════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════
+const PAGE_TITLES = {
+  timesheet: ['Timesheet','Track your daily work hours'],
+  attendance: ['Attendance','Clock-in & clock-out records'],
+  documents: ['Company Documents','Official policies & resources'],
+  announcement: ['Announcements','Company news & updates'],
+  leave: ['Leave','Manage your time-off requests'],
+  calendar: ['Calendar','Events, holidays & schedule'],
+};
+
+function showPage(page, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('pageTitle').textContent = PAGE_TITLES[page][0];
+  document.getElementById('pageBread').textContent = PAGE_TITLES[page][1];
+}
+
+// ═══════════════════════════════════════
+//  MODALS
+// ═══════════════════════════════════════
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+
+function openProfileModal(){ openModal('profileModal'); }
+function openClockModal(){ openModal('clockModal'); updateClockUI(); }
+
+// ═══════════════════════════════════════
+//  CLOCK IN/OUT
+// ═══════════════════════════════════════
+let isClockedIn = false;
+let clockInTime = null;
+
+function updateClockUI(){
+  const st = document.getElementById('clockStatus');
+  const btn = document.getElementById('clockActionBtn');
+  const hdrBtn = document.getElementById('clockBtn');
+  if(isClockedIn){
+    st.style.background='var(--green-bg)'; st.style.color='var(--green)';
+    st.textContent='● Currently Clocked In';
+    btn.textContent='Clock Out'; btn.classList.add('clocked-in');
+    hdrBtn.textContent='CLOCK OUT'; hdrBtn.classList.add('clocked-in');
+    document.getElementById('clockBtnText').textContent='CLOCK OUT';
+    document.getElementById('clockInTime').style.display='block';
+    document.getElementById('clockInTimeVal').textContent=clockInTime;
+  } else {
+    st.style.background='var(--blue-bg)'; st.style.color='var(--blue)';
+    st.textContent='● Not Clocked In';
+    btn.textContent='Clock In'; btn.classList.remove('clocked-in');
+    hdrBtn.classList.remove('clocked-in');
+    document.getElementById('clockBtnText').textContent='CLOCK IN';
+    document.getElementById('clockInTime').style.display='none';
+  }
+}
+
+function doClock(){
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes();
+  if(!isClockedIn){
+    if(h > 10 || (h===10 && m > 30)){
+      showToast('Late check-in! You should clock in before 10:30 AM.','error');
+    }
+    clockInTime = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+    isClockedIn = true;
+    showToast('Clocked in successfully at '+clockInTime,'success');
+  } else {
+    if(h < 16){
+      showToast('Early check-out! You should clock out after 4:00 PM.','error');
+    }
+    isClockedIn = false;
+    showToast('Clocked out successfully!','success');
+  }
+  updateClockUI();
+  closeModal('clockModal');
+}
+
+// ═══════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════
+function showToast(msg, type='info'){
+  const tc = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className=`toast toast-${type}`;
+  const icon = type==='success'?'✓':type==='error'?'✕':'ℹ';
+  t.innerHTML=`<span style="font-size:14px">${icon}</span> ${msg}`;
+  tc.appendChild(t);
+  setTimeout(()=>{ t.style.animation='slideOut 0.3s ease forwards'; setTimeout(()=>t.remove(),300); },3500);
+}
+
+// ═══════════════════════════════════════
+//  TIMESHEET
+// ═══════════════════════════════════════
+let tsDate = new Date(2026,2,1); // March 2026
+const tsData = {};
+
+// Pre-fill some sample data
+const sampleFilled = [3,4,5,6,10,11,12,13];
+sampleFilled.forEach(d=>{
+  tsData[`2026-3-${d}`]={hours:8+Math.floor(Math.random()*3),task:'Development & meetings'};
+});
+
+function buildTimesheetCal(){
+  const year=tsDate.getFullYear(), month=tsDate.getMonth();
+  document.getElementById('tsMonthLabel').textContent=`${MONTHS[month]} ${year}`;
+  const firstDay=new Date(year,month,1).getDay();
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  const startOffset=(firstDay===0)?6:firstDay-1;
+  const today=new Date();
+  const HOLIDAYS={
+    '2026-3-21':'Ramzan (AR)',
+    '2026-3-28':'Weekend Holiday',
+  };
+  let html='', dayCount=0, weekHours=0;
+  const weeks=Math.ceil((startOffset+daysInMonth)/7);
+
+  for(let w=0;w<weeks;w++){
+    html+='<tr>';
+    let wkHrs=0;
+    for(let d=0;d<7;d++){
+      const dayNum=w*7+d-startOffset+1;
+      if(dayNum<1||dayNum>daysInMonth){
+        html+='<td><div class="day-cell empty"></div></td>';
+      } else {
+        const dateKey=`${year}-${month+1}-${dayNum}`;
+        const isWeekend=d>=5;
+        const isHoliday=!!HOLIDAYS[`${year}-${(month+1)}-${dayNum}`];
+        const isFilled=!!tsData[dateKey];
+        const isToday=today.getFullYear()===year&&today.getMonth()===month&&today.getDate()===dayNum;
+        let cls='day-cell';
+        if(isWeekend) cls+=' weekend';
+        else if(isHoliday) cls+=' holiday';
+        else if(isFilled){ cls+=' filled'; wkHrs+=(tsData[dateKey].hours||0); }
+        else if(dayNum<today.getDate()||month<today.getMonth()) cls+=' not-filled';
+        if(isToday) cls+=' today';
+
+        const dispDate=new Date(year,month,dayNum);
+        const opts={year:'numeric',month:'short',day:'numeric'};
+        const dateStr=dispDate.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+
+        html+=`<td><div class="${cls}" onclick="openDayModal(${dayNum},${month+1},${year},'${dateStr}')">
+          <div class="day-num">${dayNum}</div>
+          ${isHoliday?`<div style="font-size:9px;color:var(--red);margin-top:2px">${HOLIDAYS[`${year}-${(month+1)}-${dayNum}`]}</div>`:''}
+          ${isFilled?`<div class="day-hours">${tsData[dateKey].hours}h</div>`:''}
+        </div></td>`;
+      }
+    }
+    html+=`<td><div class="weekly-col">${wkHrs>0?wkHrs+'h':'0'}</div></td></tr>`;
+  }
+  document.getElementById('tsCalBody').innerHTML=html;
+}
+
+function tsNav(dir){
+  tsDate=new Date(tsDate.getFullYear(),tsDate.getMonth()+dir,1);
+  buildTimesheetCal();
+}
+
+let currentDay={};
+function openDayModal(d,m,y,dateStr){
+  currentDay={d,m,y};
+  document.getElementById('dayModalTitle').textContent=dateStr;
+  const key=`${y}-${m}-${d}`;
+  if(tsData[key]){
+    document.getElementById('taskDetails').value=tsData[key].task||'';
+    document.getElementById('workHours').value=tsData[key].hours||0;
+  } else {
+    document.getElementById('taskDetails').value='';
+    document.getElementById('workHours').value='0';
+  }
+  openModal('dayModal');
+}
+
+function saveDayEntry(){
+  const key=`${currentDay.y}-${currentDay.m}-${currentDay.d}`;
+  tsData[key]={
+    task:document.getElementById('taskDetails').value,
+    hours:parseInt(document.getElementById('workHours').value)||0,
+  };
+  closeModal('dayModal');
+  buildTimesheetCal();
+  showToast('Timesheet entry saved!','success');
+}
+
+function downloadExcel(){
+  showToast('Downloading timesheet Excel...','info');
+}
+
+buildTimesheetCal();
+
+// ═══════════════════════════════════════
+//  ATTENDANCE
+// ═══════════════════════════════════════
+const attData = [
+  {date:'07/03/2026',status:'WO',clockIn:'—',clockOut:'—',inIP:'—',outIP:'—',location:'—',hours:0},
+  {date:'06/03/2026',status:'Present',clockIn:'11:16 AM',clockOut:'10:20 PM',inIP:'2405:201:e027:5076:e452',outIP:'2409:40f4:204b:a66f:8000',location:'Tiruppur',hours:11.04},
+  {date:'05/03/2026',status:'Present',clockIn:'11:12 AM',clockOut:'08:47 PM',inIP:'2405:201:e027:5076:d9f',outIP:'2405:201:2017:7a6:8000',location:'Tiruppur',hours:9.35},
+  {date:'04/03/2026',status:'Present',clockIn:'11:20 AM',clockOut:'08:33 PM',inIP:'2405:201:e027:5076:be1f',outIP:'2405:201:e027:2629:d509',location:'Unknown',hours:9.13},
+  {date:'03/03/2026',status:'Present',clockIn:'11:18 AM',clockOut:'10:19 PM',inIP:'2405:201:e027:5076:90d1',outIP:'2405:201:e027:5076:ac55',location:'Tiruppur',hours:11.01},
+  {date:'02/03/2026',status:'Present',clockIn:'11:18 AM',clockOut:'10:18 PM',inIP:'2405:201:e027:5076:60f8',outIP:'2405:201:e027:5076:6fae',location:'Tiruppur',hours:11.00},
+  {date:'01/03/2026',status:'WO',clockIn:'—',clockOut:'—',inIP:'—',outIP:'—',location:'—',hours:0},
+  {date:'28/02/2026',status:'WO',clockIn:'—',clockOut:'—',inIP:'—',outIP:'—',location:'—',hours:0},
+  {date:'27/02/2026',status:'Present',clockIn:'11:12 AM',clockOut:'11:33 PM',inIP:'2405:201:e027:5076:382a',outIP:'2405:201:e027:5076:347d',location:'Tiruppur',hours:12.21},
+  {date:'26/02/2026',status:'Present',clockIn:'11:09 AM',clockOut:'09:33 PM',inIP:'2405:201:e027:5076:8e48',outIP:'2409:40f4:2144:2e9f:8000',location:'Tiruppur',hours:10.24},
+];
+
+function switchAttTab(tab, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('attDaily').style.display=tab==='daily'?'block':'none';
+  document.getElementById('attMonthly').style.display=tab==='monthly'?'block':'none';
+  if(tab==='monthly') renderMonthlyLog();
+}
+
+function renderDailyLog(){
+  const dateVal=document.getElementById('attDailyDate').value;
+  if(!dateVal){ return; }
+  const d=new Date(dateVal);
+  const dStr=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+  const rec=attData.find(r=>r.date===dStr);
+  let html='';
+  if(rec&&rec.status!=='WO'){
+    html=`<tr>
+      <td>1</td>
+      <td>${rec.clockIn}</td>
+      <td><span class="badge badge-green">Clock In</span></td>
+      <td style="font-size:11px;font-family:monospace">${rec.inIP}</td>
+      <td>${rec.location}</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>${rec.clockOut}</td>
+      <td><span class="badge badge-red">Clock Out</span></td>
+      <td style="font-size:11px;font-family:monospace">${rec.outIP}</td>
+      <td>${rec.location}</td>
+    </tr>`;
+  } else if(rec&&rec.status==='WO'){
+    html=`<tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text3)">Weekly Off — No records for this day</td></tr>`;
+  } else {
+    html=`<tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text3)">No attendance records found for this date</td></tr>`;
+  }
+  document.getElementById('attDailyBody').innerHTML=html;
+}
+
+function renderMonthlyLog(){
+  let html='';
+  attData.forEach(r=>{
+    const badgeCls=r.status==='Present'?'badge-green':r.status==='WO'?'badge-gray':'badge-red';
+    html+=`<tr style="${r.status==='WO'?'background:#fef2f2':''}">
+      <td style="${r.status==='WO'?'color:var(--red);font-weight:600':'color:var(--text);font-weight:500'}">${r.date}</td>
+      <td><span class="badge ${badgeCls}">${r.status}</span></td>
+      <td>${r.clockIn}</td>
+      <td>${r.clockOut}</td>
+      <td style="font-size:11px;font-family:monospace;max-width:120px;overflow:hidden;text-overflow:ellipsis">${r.inIP}</td>
+      <td style="font-size:11px;font-family:monospace;max-width:120px;overflow:hidden;text-overflow:ellipsis">${r.outIP}</td>
+      <td>${r.location}</td>
+      <td style="font-weight:600;color:${r.hours>0?'var(--teal)':'var(--text3)'}">${r.hours>0?r.hours:'-'}</td>
+    </tr>`;
+  });
+  document.getElementById('attMonthlyBody').innerHTML=html;
+  document.getElementById('attPagination').innerHTML=`
+    <span style="color:var(--text2)">1-${attData.length} of ${attData.length}</span>
+    <div class="page-btn">‹</div>
+    <div class="page-btn active">1</div>
+    <div class="page-btn">›</div>
+  `;
+}
+
+function downloadAttExcel(){ showToast('Downloading attendance Excel...','info'); }
+function downloadAttCSV(){ showToast('Downloading attendance CSV...','info'); }
+
+// Set default dates
+const today=new Date();
+document.getElementById('attDailyDate').value=today.toISOString().split('T')[0];
+const monthAgo=new Date(today); monthAgo.setDate(1);
+document.getElementById('attFrom').value=monthAgo.toISOString().split('T')[0];
+document.getElementById('attTo').value=today.toISOString().split('T')[0];
+renderMonthlyLog();
+
+// ═══════════════════════════════════════
+//  DOCUMENTS
+// ═══════════════════════════════════════
+const docs = [
+  {name:'HR Policy',date:'01/11/2025',size:'245 KB',ext:'PDF',color:'#fee2e2',iconColor:'#dc2626'},
+  {name:'Offer Letter',date:'15/01/2025',size:'112 KB',ext:'PDF',color:'#dbeafe',iconColor:'#2563eb'},
+  {name:'Employee Handbook',date:'04/11/2026',size:'1.2 MB',ext:'PDF',color:'#dcfce7',iconColor:'#16a34a'},
+  {name:'Salary Slip — Mar 2026',date:'01/03/2026',size:'88 KB',ext:'XLSX',color:'#fef3c7',iconColor:'#d97706'},
+  {name:'Leave Policy',date:'01/01/2026',size:'340 KB',ext:'PDF',color:'#ede9fe',iconColor:'#7c3aed'},
+  {name:'IT Security Guidelines',date:'15/02/2026',size:'560 KB',ext:'PDF',color:'#f0fdf4',iconColor:'#15803d'},
+];
+
+function buildDocList(){
+  const iconFor = ext => ext==='XLSX'?'📊':'📄';
+  document.getElementById('docList').innerHTML = docs.map(d=>`
+    <div class="doc-item">
+      <div class="doc-icon" style="background:${d.color}">
+        <span style="font-size:20px">${iconFor(d.ext)}</span>
+      </div>
+      <div class="doc-meta">
+        <div class="doc-name">${d.name}</div>
+        <div class="doc-info">Updated: ${d.date} · ${d.size} · <span class="badge badge-gray" style="font-size:10px">${d.ext}</span></div>
+      </div>
+      <div class="doc-actions">
+        <button class="btn btn-sm" onclick="showToast('Opening ${d.name}...','info')">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+        <button class="btn btn-sm btn-primary" onclick="showToast('Downloading ${d.name}...','success')">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+buildDocList();
+
+// ═══════════════════════════════════════
+//  ANNOUNCEMENTS
+// ═══════════════════════════════════════
+const announcements = [
+  {type:'urgent',title:'Office Hours Change — Q2 2026',date:'10 Mar 2026',body:'Effective from April 1, office hours will be 9:30 AM to 6:00 PM. All employees are expected to adhere to the revised schedule. Please update your commute plans accordingly.'},
+  {type:'info',title:'Ramzan Holiday — 21 March 2026',date:'05 Mar 2026',body:'The office will remain closed on 21st March 2026 in observance of Ramzan. Enjoy the holiday with your families!'},
+  {type:'success',title:'Q1 2026 Performance Bonuses Announced',date:'01 Mar 2026',body:'Congratulations to all team members! Q1 performance bonuses will be credited to your salary accounts by March 31. Check the finance portal for details.'},
+  {type:'urgent',title:'Mandatory IT Security Training',date:'25 Feb 2026',body:'All employees must complete the cybersecurity awareness training by March 20, 2026. Please log in to the Learning Management System to access the module.'},
+  {type:'info',title:'New Cafeteria Menu — March 2026',date:'01 Mar 2026',body:'The office cafeteria has introduced a new healthy menu for March. Special diet options including vegan, gluten-free, and diabetic-friendly meals are now available.'},
+  {type:'success',title:'Team Building Event — 28 March',date:'15 Feb 2026',body:'Save the date! A team building event has been planned for March 28, 2026 at Hotel Ashoka. Participation is mandatory. More details to follow via email.'},
+];
+
+let annFilter='all';
+function buildAnnouncements(filter){
+  const list = filter==='all'?announcements:announcements.filter(a=>a.type===filter);
+  const icons={urgent:'🚨',info:'ℹ️',success:'🎉'};
+  document.getElementById('annList').innerHTML=list.map(a=>`
+    <div class="ann-item ${a.type}">
+      <div class="ann-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:16px">${icons[a.type]}</span>
+          <div class="ann-title">${a.title}</div>
+          <span class="badge ${a.type==='urgent'?'badge-red':a.type==='success'?'badge-green':'badge-blue'}" style="font-size:10px">${a.type.toUpperCase()}</span>
+        </div>
+        <div class="ann-date">${a.date}</div>
+      </div>
+      <div class="ann-body">${a.body}</div>
+    </div>
+  `).join('');
+}
+function filterAnn(f,el){ annFilter=f; buildAnnouncements(f); }
+buildAnnouncements('all');
+
+// ═══════════════════════════════════════
+//  LEAVE
+// ═══════════════════════════════════════
+let leaveRequests = [
+  {name:'Arunprasath Selvakumar',email:'employee1@technova.com',from:'10/03/2026',to:'11/03/2026',type:'Casual Leave',dayType:'Full Day',reason:'Personal work',status:'Pending'},
+];
+
+function renderLeaveTable(data){
+  if(!data||data.length===0){
+    document.getElementById('leaveTableBody').innerHTML=`<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text3)">No leave requests found. Click "+ Apply Leave" to submit one.</td></tr>`;
+    return;
+  }
+  document.getElementById('leaveTableBody').innerHTML=data.map((l,i)=>`
+    <tr>
+      <td style="font-weight:500">${l.name}</td>
+      <td style="font-size:12px;color:var(--text2)">${l.email}</td>
+      <td>${l.from}</td>
+      <td>${l.to}</td>
+      <td><span class="badge badge-blue" style="font-size:11px">${l.type}</span></td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--text2)">${l.reason||'—'}</td>
+      <td><span class="badge ${l.status==='Approved'?'badge-green':l.status==='Rejected'?'badge-red':'badge-yellow'}">${l.status}</span></td>
+      <td>
+        <button class="btn btn-sm" onclick="deleteLeave(${i})" style="color:var(--red);border-color:#fca5a5">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Delete
+        </button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterLeaves(q){
+  const filtered=leaveRequests.filter(l=>
+    l.name.toLowerCase().includes(q.toLowerCase())||
+    l.type.toLowerCase().includes(q.toLowerCase())
+  );
+  renderLeaveTable(filtered);
+}
+
+function deleteLeave(i){
+  leaveRequests.splice(i,1);
+  renderLeaveTable(leaveRequests);
+  showToast('Leave request deleted','info');
+}
+
+function openLeaveModal(){
+  document.getElementById('leaveFrom').value='';
+  document.getElementById('leaveTo').value='';
+  document.getElementById('leaveDayType').value='';
+  document.getElementById('leaveType').value='';
+  document.getElementById('leaveReason').value='';
+  openModal('leaveModal');
+}
+
+function submitLeave(){
+  const from=document.getElementById('leaveFrom').value;
+  const to=document.getElementById('leaveTo').value;
+  const dayType=document.getElementById('leaveDayType').value;
+  const type=document.getElementById('leaveType').value;
+  if(!from||!to||!dayType||!type){
+    showToast('Please fill all required fields','error'); return;
+  }
+  const fmt=d=>{ const dt=new Date(d); return `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}/${dt.getFullYear()}`; };
+  leaveRequests.push({
+    name:userData.name,email:userData.email,
+    from:fmt(from),to:fmt(to),type,dayType,
+    reason:document.getElementById('leaveReason').value,
+    status:'Pending'
+  });
+  renderLeaveTable(leaveRequests);
+  closeModal('leaveModal');
+  showToast('Leave request submitted successfully!','success');
+}
+
+renderLeaveTable(leaveRequests);
+
+// ═══════════════════════════════════════
+//  CALENDAR PAGE
+// ═══════════════════════════════════════
+let calDate = new Date(2026,2,1);
+const HOLIDAYS_CAL = [
+  {date:new Date(2026,2,21),name:'Ramzan (AR)',type:'holiday'},
+  {date:new Date(2026,2,28),name:'Team Event',type:'event'},
+  {date:new Date(2026,3,1),name:'Office Hours Change',type:'announcement'},
+];
+
+function buildCalendar(){
+  const year=calDate.getFullYear(), month=calDate.getMonth();
+  document.getElementById('calMonthLabel').textContent=`${MONTHS[month]} ${year}`;
+  const firstDay=new Date(year,month,1).getDay();
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  const offset=(firstDay===0)?6:firstDay-1;
+  const todayFull=new Date();
+  let html='';
+
+  for(let i=0;i<offset;i++){
+    const d=new Date(year,month,1-offset+i);
+    html+=`<div class="cal-day other-month"><div class="cal-day-num">${d.getDate()}</div></div>`;
+  }
+
+  for(let d=1;d<=daysInMonth;d++){
+    const dow=new Date(year,month,d).getDay();
+    const isWknd=(dow===0||dow===6);
+    const isToday=todayFull.getFullYear()===year&&todayFull.getMonth()===month&&todayFull.getDate()===d;
+    const ev=HOLIDAYS_CAL.find(h=>h.date.getFullYear()===year&&h.date.getMonth()===month&&h.date.getDate()===d);
+    let cls='cal-day'+(isWknd?' weekend-day':'')+(isToday?' today-day':'')+(ev?' has-event':'');
+    let evHtml='';
+    if(ev){
+      const c=ev.type==='holiday'?'#fee2e2':ev.type==='event'?'#ede9fe':'#dbeafe';
+      const tc=ev.type==='holiday'?'#991b1b':ev.type==='event'?'#5b21b6':'#1d4ed8';
+      evHtml=`<div class="cal-event" style="background:${c};color:${tc}">${ev.name}</div>`;
+    }
+    html+=`<div class="${cls}">
+      <div class="cal-day-num${isToday?' today-num':''}" ${isToday?'style="background:var(--teal);color:white;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center"':''}>${d}</div>
+      ${evHtml}
+    </div>`;
+  }
+
+  const remaining=(7-((offset+daysInMonth)%7))%7;
+  for(let i=1;i<=remaining;i++){
+    html+=`<div class="cal-day other-month"><div class="cal-day-num">${i}</div></div>`;
+  }
+
+  document.getElementById('calGrid').innerHTML=html;
+
+  // Upcoming events
+  const upcoming=HOLIDAYS_CAL.filter(h=>{
+    return h.date>=new Date(year,month,1)&&h.date<=new Date(year,month+1,0);
+  });
+  document.getElementById('eventsUpcoming').innerHTML=upcoming.length?upcoming.map(ev=>{
+    const c=ev.type==='holiday'?'var(--red-bg)':ev.type==='event'?'var(--purple-bg)':'var(--blue-bg)';
+    const tc=ev.type==='holiday'?'var(--red)':ev.type==='event'?'var(--purple)':'var(--blue)';
+    return `<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:${c};border-radius:7px;margin-bottom:7px">
+      <div style="font-weight:700;font-size:13px;color:${tc};min-width:30px">${ev.date.getDate()}</div>
+      <div style="font-size:13px;color:${tc};font-weight:500">${ev.name}</div>
+      <span class="badge" style="background:${c};color:${tc};margin-left:auto;font-size:10px">${ev.type.toUpperCase()}</span>
+    </div>`;
+  }).join(''):`<div style="color:var(--text3);font-size:13px">No events this month</div>`;
+}
+
+function calNav(dir){
+  calDate=new Date(calDate.getFullYear(),calDate.getMonth()+dir,1);
+  buildCalendar();
+}
+
+buildCalendar();
+
+// ═══════════════════════════════════════
+//  LOGOUT
+// ═══════════════════════════════════════
+function logout(){
+  sessionStorage.removeItem('tn_user');
+  window.location.href='login.html';
+}
+</script>
+</body>
+</html>
